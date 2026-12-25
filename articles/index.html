@@ -69,9 +69,10 @@ permalink: /articles/
 <div aria-hidden="true" class="menu-backdrop" id="menuBackdrop"></div>
 
 {% assign sorted_articles = site.articles | sort: "date" | reverse %}
-{% assign lead = sorted_articles | first %}
 {% assign categories = site.articles | map: "category" | uniq | sort %}
 {% assign featured_articles = site.articles | where: "featured", true | sort: "featured_order" %}
+{% assign lead = featured_articles | first %}
+{% unless lead %}{% assign lead = sorted_articles | first %}{% endunless %}
 
 <main id="main" class="magazine-main">
   <section class="magazine-masthead">
@@ -112,8 +113,13 @@ permalink: /articles/
         <a href="#all-articles">View all articles ↓</a>
       </header>
       <div class="latest-grid">
-        {% for article in sorted_articles offset:1 limit:3 %}
-        {% include article-card.html article=article %}
+        {% assign latest_count = 0 %}
+        {% for article in sorted_articles %}
+          {% unless article.url == lead.url %}
+            {% include article-card.html article=article %}
+            {% assign latest_count = latest_count | plus: 1 %}
+            {% if latest_count == 3 %}{% break %}{% endif %}
+          {% endunless %}
         {% endfor %}
       </div>
     </div>
