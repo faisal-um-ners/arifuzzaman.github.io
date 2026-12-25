@@ -78,7 +78,8 @@
     "citation": [
       {"@type":"ScholarlyArticle","name":{{ page.source_paper | jsonify }},"url":{{ page.source_url | jsonify }}}{% if page.related_ieee_url %},
       {"@type":"ScholarlyArticle","name":{{ page.related_ieee_title | default: 'Related IEEE publication' | jsonify }},"url":{{ page.related_ieee_url | jsonify }}{% if page.related_ieee_doi %},"identifier": "https://doi.org/{{ page.related_ieee_doi }}"{% endif %}}{% endif %}{% if page.related_prior_url %},
-      {"@type":"ScholarlyArticle","name":{{ page.related_prior_title | jsonify }},"url":{{ page.related_prior_url | jsonify }}{% if page.related_prior_doi %},"identifier": "https://doi.org/{{ page.related_prior_doi }}"{% endif %}}{% endif %}
+      {"@type":"ScholarlyArticle","name":{{ page.related_prior_title | jsonify }},"url":{{ page.related_prior_url | jsonify }}{% if page.related_prior_doi %},"identifier": "https://doi.org/{{ page.related_prior_doi }}"{% endif %}}{% endif %}{% for reference in page.related_scholarly_publications %},
+      {"@type":"ScholarlyArticle","name":{{ reference.title | jsonify }},"url":{{ reference.url | jsonify }}}{% endfor %}
     ],
     {% endif %}
     "author": {
@@ -190,7 +191,7 @@
 
     {% if page.publication_based %}
     <section class="article-v4-sourcebar" aria-label="Source publication">
-      <div class="article-v4-sourcebar-label">Based on a peer-reviewed paper</div>
+      <div class="article-v4-sourcebar-label">{{ page.source_status | default: "Based on a peer-reviewed paper" | escape }}</div>
       <div class="article-v4-sourcebar-main">
         <strong>{{ page.source_paper }}</strong>
         <span>{{ page.source_authors }}</span>
@@ -200,7 +201,7 @@
         <span>{{ page.source_year }}</span>
       </div>
       <a class="article-v4-sourcebar-link" href="{{ page.source_url }}" target="_blank" rel="noopener">
-        DOI {{ page.doi }} <span aria-hidden="true">↗</span>
+        {% if page.source_link_label %}{{ page.source_link_label | escape }}{% elsif page.doi %}DOI {{ page.doi }}{% else %}View original paper{% endif %} <span aria-hidden="true">↗</span>
       </a>
     </section>
     {% endif %}
@@ -226,7 +227,7 @@
           <div class="article-v4-rail-section">
             <p class="article-v4-rail-label">Original paper</p>
             <a class="article-v4-paper-link" href="{{ page.source_url }}" target="_blank" rel="noopener">
-              View DOI <span aria-hidden="true">↗</span>
+              {% if page.doi %}View DOI{% else %}View original paper{% endif %} <span aria-hidden="true">↗</span>
             </a>
           </div>
           {% endif %}
