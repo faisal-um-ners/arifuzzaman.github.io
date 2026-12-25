@@ -21,7 +21,7 @@ publication_based: true
 rogue_scholar: true
 license: "CC BY 4.0"
 license_url: "https://creativecommons.org/licenses/by/4.0/"
-scholar_abstract: "This research highlight introduces recent work on high-frequency contact resistance in thin-film transistors and connects it with earlier studies of anisotropic DC transport, current crowding, and spreading resistance. It discusses the scientific motivation and relevance to terahertz electronic devices and directs readers to the original publications for the technical results."
+scholar_abstract: "Electrical contacts in thin-film transistors couple material conductivity, device geometry, and electromagnetic field redistribution. This research perspective introduces the transition from anisotropic steady-state charge transport to frequency-dependent contact impedance at terahertz frequencies using basic conservation laws, material-response relations, and terminal impedance definitions. It connects the recent AC contact-resistance study accepted by Applied Physics Reviews with earlier investigations of DC spreading resistance, current crowding, and contact modeling in two-dimensional materials."
 scholarly_references:
   - "M. A. Faisal, C. Y. Kee, P. Zhang, and L. K. Ang, AC Contact Resistance of Metal-Semiconductor Interface at THz Frequency for Thin-Film Transistors, arXiv:2612.32468v1 (2026), accepted by Applied Physics Reviews. https://arxiv.org/abs/2612.32468v1"
   - "M. A. Faisal and P. Zhang, Impact of Anisotropic Conductivity on Current Crowding and Spreading Resistance in Vertical Contacts to 2D Thin Films, ACS Applied Electronic Materials 8, 854–864 (2026). DOI: 10.1021/acsaelm.5c02130."
@@ -38,9 +38,11 @@ related_scholarly_publications:
     url: "https://mipse.umich.edu/files/16th_Graduate_Symposium_Booklet_v05.pdf#page=27"
 ---
 
-## Research overview
+## Abstract
 
-This research highlight introduces recent work on high-frequency contact resistance in thin-film transistors and connects it with earlier studies of anisotropic DC transport, current crowding, and spreading resistance. It discusses the scientific motivation and relevance to terahertz electronic devices and directs readers to the original publications for the technical results.
+Electrical contacts in thin-film transistors couple material conductivity, device geometry, and electromagnetic field redistribution. This research perspective introduces the transition from anisotropic steady-state charge transport to frequency-dependent contact impedance at terahertz frequencies using basic conservation laws, material-response relations, and terminal impedance definitions. It connects the recent AC contact-resistance study accepted by Applied Physics Reviews with earlier investigations of DC spreading resistance, current crowding, and contact modeling in two-dimensional materials.
+
+## Research overview
 
 I am pleased to share that our paper, **AC Contact Resistance of Metal-Semiconductor Interface at THz Frequency for Thin-Film Transistors**, has been accepted by *Applied Physics Reviews* [<a href="#ref-1">1</a>]. This work is part of our ongoing investigation into how electrical interfaces influence the performance of emerging electronic devices.
 
@@ -54,6 +56,53 @@ While DC contact resistance has received considerable attention, the transition 
 
 Our new research addresses this broader challenge through a field-based perspective. One motivation is to understand why an effective contact-resistance contribution extracted at high frequency can differ substantially from its DC counterpart. The paper examines this question for relevant metal–semiconductor contact geometries; readers interested in the complete formulation and findings should consult the original study [<a href="#ref-1">1</a>].
 
+## A field-based perspective: DC to AC transport
+
+### Steady-state current flow
+
+For a linear conducting material, the local current density is related to the electric field by Ohm's law. In an anisotropic film, the conductivity is a tensor, so current and electric field need not point in the same direction. In steady state, charge conservation implies
+
+$$
+\mathbf{J}_{\mathrm{DC}}=\boldsymbol{\sigma}\mathbf{E},
+\qquad
+\nabla\cdot\mathbf{J}_{\mathrm{DC}}=0.
+$$
+
+Using the electrostatic relation $\mathbf{E}=-\nabla\phi$, these expressions lead to the standard conduction equation
+
+$$
+\nabla\cdot\left(\boldsymbol{\sigma}\nabla\phi\right)=0.
+$$
+
+Even a simple vertical contact can produce a nonuniform current distribution because the in-plane and out-of-plane conductivities of a layered material may differ significantly. This is the physical motivation for our earlier work on anisotropic DC contacts [<a href="#ref-2">2</a>–<a href="#ref-4">4</a>].
+
+### Electromagnetic response at high frequency
+
+At higher frequencies, an oscillating field drives both conduction and displacement current. For harmonic time dependence $e^{j\omega t}$, the total current density in a linear material is
+
+$$
+\mathbf{J}_{\mathrm{total}}
+=
+\boldsymbol{\sigma}(\omega)\mathbf{E}
++
+j\omega\mathbf{D}.
+$$
+
+Here $\omega=2\pi f$ is the angular frequency, $\boldsymbol{\sigma}(\omega)$ is the frequency-dependent conductivity tensor, and $\mathbf{D}$ is the electric displacement field. The two contributions need not be in phase, so an interface can have a significantly different electromagnetic response from its steady-state conduction behavior.
+
+### Resistance and impedance
+
+The terminal voltage and current of a harmonic excitation are related through the complex impedance:
+
+$$
+Z(\omega)=\frac{V(\omega)}{I(\omega)}
+=R(\omega)+jX(\omega).
+$$
+
+The real part represents the resistive response, whereas the imaginary part represents the reactive response. In an AC contact problem, interpreting an extracted resistance also requires specifying which reference impedances are subtracted from the connected-device impedance. A negative *difference* relative to a passive reference does not, by itself, imply that the device generates power.
+
+These foundational relationships explain why DC transport models alone cannot describe every high-frequency interface effect. They provide a conceptual background for the recent metal–semiconductor contact study [<a href="#ref-1">1</a>], while the publication itself presents the detailed field solutions and calculated results.
+
 ## Building on our earlier contact-resistance research
 
 This new publication continues a series of research efforts on transport and interfaces:
@@ -64,17 +113,9 @@ This new publication continues a series of research efforts on transport and int
 
 Together, these publications illustrate a progression from DC conduction and spreading resistance toward frequency-dependent electromagnetic contact modeling. They also underline the importance of considering both material properties and device geometry when evaluating electronic interfaces.
 
-## Looking ahead
-
-Understanding the contact response across frequency ranges is an important research direction for future high-speed electronics. Continued work involving electromagnetic modeling, material characterization, and experimental measurements could help connect these physical insights to practical device design.
-
-I am grateful to my coauthors, collaborators, and the research community for their contributions to this work.
-
 ## Read the original research
 
-**This post is a research highlight and independently written science communication article, not a reproduction, preprint, or substitute for the accepted journal manuscript.** No manuscript text, equations, figures, tables, numerical results, or simulation curves are reproduced. The cover illustration is an original conceptual graphic for this website.
-
-For the original research methods, scientific findings, and technical details, please cite the corresponding publications below, especially Reference 1 for the AC contact-resistance study.
+**This post is a research highlight and independently written science communication article, not a reproduction, preprint, or substitute for the accepted journal manuscript.**
 
 ## References
 
